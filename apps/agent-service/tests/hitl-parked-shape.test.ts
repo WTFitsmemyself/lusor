@@ -59,7 +59,7 @@ describe("a local run that stops to ask a question", () => {
     expect(agent.ok).toBe(false);
     expect(agent.body).toMatchObject({ success: false, status: "awaiting_human", question: ANNA_ASK, options: ["Anna Berg", "Anna Lind"], error: `awaiting_human: ${ANNA_ASK}` });
 
-    const turn = interactShape("local-00000000-0000-0000-0000-000000000000", { kind: "prompt", prompt: "Text Anna" }, parked(ANNA_ASK, ["Anna Berg", "Anna Lind"]), dir);
+    const turn = interactShape("local-test-session", { kind: "prompt", prompt: "Text Anna" }, parked(ANNA_ASK, ["Anna Berg", "Anna Lind"]), dir);
     expect(turn.completed).toBe(false);
     expect(turn.body).toMatchObject({ success: false, status: "awaiting_human", question: ANNA_ASK, options: ["Anna Berg", "Anna Lind"], error: `awaiting_human: ${ANNA_ASK}` });
 
